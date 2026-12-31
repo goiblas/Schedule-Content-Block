@@ -1,0 +1,33 @@
+{
+  "slug": "schedule-content-block",
+  "tests": [
+    {
+      "title": "Visible porque la fecha ya ha pasado",
+      "block": "schedule-content-block/schedule-content-block",
+      "attributes": { "date": 946684800000, "hiddenStart": true },
+      "text": "contenido-programado",
+      "visible": "text=contenido-programado"
+    },
+    {
+      "title": "Oculto porque la fecha no ha llegado",
+      "block": "schedule-content-block/schedule-content-block",
+      "attributes": { "date": 4102444800000, "hiddenStart": true },
+      "text": "contenido-programado",
+      "absent": "text=contenido-programado"
+    },
+    {
+      "title": "Varias fechas, la última vigente lo oculta",
+      "block": "schedule-content-block/schedule-content-block",
+      "attributes": {
+        "isMultiDate": true,
+        "dates": [
+          { "timestamp": 946684800000, "hidden": false },
+          { "timestamp": 978307200000, "hidden": true },
+          { "timestamp": 4102444800000, "hidden": false }
+        ]
+      },
+      "text": "contenido-programado",
+      "absent": "text=contenido-programado"
+    }
+  ]
+}
